@@ -1,0 +1,75 @@
+import static java.lang.Math.*;
+public class Main {
+    //метод вычеисления интеграла
+    static float calculateIntegral(float a, float x) {
+        return (float) (pow(a, x) / log(a));
+    }
+    //Метод вычисления одного элемента массива m
+    static float calculateElement(short c, float x){
+        switch (c) {
+            case 1:
+                return (float) log(abs(pow(
+                        pow(x, 3*x),
+                        2*((x+0.5)/x)
+                )));
+            case 10:
+                return (float) exp(atan(cos(x)));
+            default:
+                return (float) cbrt(sin(exp(
+                        atan((x + 3.5) / 13)
+                )));
+
+
+        }
+    }
+    //Метод вывода двумерного массива
+    static void printMatrix(float[][] m) {
+        for (int i = 0; i < m. length; i++) {                                                                                                                                           //moriin too
+            for (int j = 0; j <m[i]. length; j++) {                                                                                                                                    //morin eletin too
+                System.out.printf("%7.3f ", m[i] [j]);
+            }
+            System.out.println();
+        }
+    }
+    public static void main(String[] args) {
+        // 1. массив с
+        short[] c = {22, 20, 18, 16, 14, 12, 10, 8, 6, 4, };
+
+        // 2. Массив x
+        float[] x = new float[19];
+
+        for (int j = 0; j < 19; j++) {
+            x[j] = (float) (-3.0 +Math.random() * 13.0);
+        }
+
+        // 3. Двумерный массив m
+        float[][] m = new float[10][19];
+                                                                                                                                                                                         //i mor j bagana
+
+        for (int i = 0; i < 10; i++) {
+            for (int j = 0; j < 19; j++) {
+                m[i][j] = calculateElement(c[i], x[j]);
+            }
+        }
+        // 4. Вывод результата//цикл за от ус
+        printMatrix(m);
+
+
+        // 5.Проверка интеграла // используется, когда количество
+        float a = 2.0f;
+        float integralX = 3.0f;
+
+        System.out.println("Интеграл = " +
+                calculateIntegral(a, integralX));
+        //
+        int i = 5;
+
+        do {
+            //do выполнение кода
+            System.out.println(i);
+            i++;//увеличает значение переменной на единицу
+        } while (i <= 5);
+    }
+}
+
+
